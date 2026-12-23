@@ -31,3 +31,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+from agent.task_extractor import extract_tasks
+
+van_ban_mau = """
+Sở Giáo dục và Đào tạo yêu cầu các trường THPT
+triển khai kế hoạch ôn tập cho học sinh lớp 12.
+Các đơn vị hoàn thành trước ngày 30/3/2027.
+Các trường gửi báo cáo kết quả về Sở Giáo dục và Đào tạo.
+"""
+
+print("\n===== KET QUA TRICH XUAT NHIEM VU =====")
+
+nhiem_vu = extract_tasks(van_ban_mau)
+
+for i, task in enumerate(nhiem_vu, 1):
+    print(f"\nNhiệm vụ {i}:")
+    for key, value in task.items():
+        print(f"{key}: {value}")
