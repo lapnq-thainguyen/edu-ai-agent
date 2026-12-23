@@ -1,53 +1,32 @@
 
 from pathlib import Path
-from datetime import datetime
-
-# Tên hệ thống
-APP_NAME = "EDU AI AGENT"
-APP_VERSION = "0.1.0"
-
-# Thư mục gốc của dự án
-BASE_DIR = Path(__file__).resolve().parent
-
-# Các thư mục dữ liệu cần thiết
-REQUIRED_DIRS = [
-    "agent",
-    "knowledge/legal_documents",
-    "knowledge/official_templates",
-    "knowledge/procedures",
-    "outputs",
-    "tests"
-]
-
-
-def check_project_structure():
-    """Kiểm tra các thư mục của dự án."""
-
-    print("\nKIEM TRA CAU TRUC DU AN")
-
-    for folder in REQUIRED_DIRS:
-        folder_path = BASE_DIR / folder
-
-        if folder_path.exists():
-            print(f"[OK] {folder}")
-        else:
-            print(f"[THIEU] {folder}")
+from agent.document_reader import read_document
 
 
 def main():
-    """Chương trình chính."""
+    print("=" * 55)
+    print("EDU AI AGENT - KIỂM TRA ĐỌC VĂN BẢN")
+    print("=" * 55)
 
-    print("=" * 50)
-    print(f"CHAO MUNG DEN VOI {APP_NAME}")
-    print(f"Phien ban: {APP_VERSION}")
-    print("=" * 50)
+    file_path = input(
+        "\nNhập đường dẫn tệp PDF hoặc DOCX cần đọc: "
+    ).strip().strip('"')
 
-    print("Thoi gian:", datetime.now().strftime("%d/%m/%Y %H:%M:%S"))
+    try:
+        content = read_document(file_path)
 
-    check_project_structure()
+        print("\nĐỌC VĂN BẢN THÀNH CÔNG")
+        print("-" * 55)
+        print(content[:10000])
 
-    print("\nHe thong da khoi dong thanh cong.")
-    print("San sang phat trien cac chuc nang AI Agent.")
+        if len(content) > 10000:
+            print("\n... Nội dung còn lại đã được lược khỏi màn hình.")
+
+        print("\nTổng số ký tự:", len(content))
+
+    except Exception as error:
+        print("\nKHÔNG ĐỌC ĐƯỢC VĂN BẢN")
+        print("Lý do:", error)
 
 
 if __name__ == "__main__":
